@@ -1,0 +1,9 @@
+ASSETS/
+docs/
+tests/
+.next/
+node_modules/
+.aureve-data/
+playwright-report/
+test-results/
+coverage/

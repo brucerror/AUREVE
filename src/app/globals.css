@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces — Black Cherry, Near Black & Champagne */
+  --color-bg-canvas: #1c0b12;
+  --color-bg-elevated: #2b0d18;
+  --color-bg-surface: #42121f;
+  --color-bg-surface-hover: #5a182b;
+  --color-paper-bg: #efe1ce;
+  --color-paper-ink: #1c0b12;
+  --color-paper-muted: #5c4648;
+
+  /* Text — Champagne, Rose Gold & Warm Neutrals */
+  --color-text-primary: #efe1ce;
+  --color-text-ivory-soft: #e7d5be;
+  --color-text-ivory-muted: #d6bfb2;
+  --color-text-secondary: #c99d94;
+  --color-neutral-mist: #b9857c;
+
+  /* Brand & Golden Text Accents (Preserved for crisp visibility) */
+  --color-gold-100: #f4e7ce;
+  --color-gold-300: #e5c58a;
+  --color-gold-500: #d4af72;
+  --color-gold-700: #a88449;
+  --color-gold-900: #4a391e;
+  --color-accent-forest: #721d35;
+  --color-accent-forest-light: #8c2743;
+
+  /* Category Storytelling Glows */
+  --color-glow-perfume: #b9857c;
+  --color-glow-accessories: #d4af72;
+  --color-glow-flowers: #721d35;
+  --color-glow-chocolate: #42121f;
+
+  /* Borders, Overlays & Semantic */
+  --color-border-gold: rgba(212, 175, 114, 0.24);
+  --color-border-subtle: rgba(239, 225, 206, 0.12);
+  --color-scrim: rgba(28, 11, 18, 0.78);
+  --color-success: #3d8b68;
+  --color-warning: #d99b43;
+  --color-error: #e06c75;
+
+  /* Radii & Motion */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 999px;
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --dur-cinematic: 900ms;
+  --ease-aureve-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-canvas: var(--color-bg-canvas);
+  --color-elevated: var(--color-bg-elevated);
+  --color-surface: var(--color-bg-surface);
+  --color-surface-hover: var(--color-bg-surface-hover);
+  --color-paper: var(--color-paper-bg);
+  --color-paper-ink: var(--color-paper-ink);
+
+  --color-ivory: var(--color-text-primary);
+  --color-ivory-soft: var(--color-text-ivory-soft);
+  --color-ivory-muted: var(--color-text-ivory-muted);
+  --color-pearl: var(--color-text-secondary);
+  --color-mist: var(--color-neutral-mist);
+
+  --color-gold-100: var(--color-gold-100);
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-700: var(--color-gold-700);
+  --color-gold-900: var(--color-gold-900);
+  --color-forest: var(--color-accent-forest);
+  --color-forest-light: var(--color-accent-forest-light);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Accessible focus ring per DESIGN_SYSTEM.md */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-gold-500);
+  color: var(--color-bg-canvas);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
